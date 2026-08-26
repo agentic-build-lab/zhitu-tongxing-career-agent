@@ -1,0 +1,215 @@
+{
+  "contract_version": "candidate_project_evidence_manifest_v1",
+  "artifact_status": "implemented_by_codex_assistance_pending_candidate_review",
+  "candidate_contribution_confirmed": false,
+  "resume_use_authorized": false,
+  "production_deployed": false,
+  "enterprise_customer_evidence": false,
+  "paid_or_online_provider_required": false,
+  "capability_evidence": [
+    {
+      "capability": "typed_role_message_state_contracts",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/contracts.py",
+        "tests/test_runtime.py"
+      ]
+    },
+    {
+      "capability": "planner_researcher_executor_reviewer_boundaries",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/capabilities.py",
+        "src/reliable_multi_agent_runtime/tools.py"
+      ]
+    },
+    {
+      "capability": "sqlite_event_log_checkpoint_cas_replay",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/event_store.py",
+        "src/reliable_multi_agent_runtime/reducer.py",
+        "tests/test_runtime.py"
+      ]
+    },
+    {
+      "capability": "idempotency_and_sensitive_tool_approval",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/event_store.py",
+        "src/reliable_multi_agent_runtime/runtime.py",
+        "tests/test_runtime.py"
+      ]
+    },
+    {
+      "capability": "optional_langgraph_stategraph_durable_interrupt_and_resume",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/langgraph_adapter.py",
+        "tests/test_langgraph_adapter.py",
+        "pyproject.toml",
+        "../../outputs/reliable_multi_agent_langgraph_validation_2026_08_03.json"
+      ]
+    },
+    {
+      "capability": "optional_authenticated_rest_async_job_boundary",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/api_adapter.py",
+        "src/reliable_multi_agent_runtime/api_server.py",
+        "tests/test_api_adapter.py",
+        "tests/test_api_server.py",
+        "scripts/run_api_smoke.py",
+        "docs/rest_async_api.md",
+        "work/api_smoke_20260803.json",
+        "../../outputs/reliable_multi_agent_rest_async_validation_2026_08_03.json"
+      ]
+    },
+    {
+      "capability": "parallel_read_timeout_and_cancel",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/capabilities.py",
+        "src/reliable_multi_agent_runtime/runtime.py",
+        "tests/test_runtime.py"
+      ]
+    },
+    {
+      "capability": "bounded_single_process_admission_deadline_and_backpressure",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/bounded_executor.py",
+        "tests/test_bounded_executor.py"
+      ]
+    },
+    {
+      "capability": "machine_readable_local_synthetic_load_evidence",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/load_runner.py",
+        "src/reliable_multi_agent_runtime/cli.py",
+        "scripts/verify_load_evidence.py",
+        "work/local_capacity_benchmark_local_capacity_evidence_20260802_20260802T121731166121Z_p41176.json",
+        "validation_report.md"
+      ]
+    },
+    {
+      "capability": "provider_circuit_breaker_retry_budget_and_recovery",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/provider_resilience.py",
+        "tests/test_provider_resilience.py",
+        "docs/provider_resilience.md",
+        "validation_report.md"
+      ]
+    },
+    {
+      "capability": "local_metrics_trace_redaction_and_health_surfaces",
+      "artifacts": [
+        "src/reliable_multi_agent_runtime/observability.py",
+        "src/reliable_multi_agent_runtime/api_adapter.py",
+        "tests/test_observability.py",
+        "tests/test_api_adapter.py",
+        "docs/observability_and_deployment.md",
+        "validation_report.md"
+      ]
+    },
+    {
+      "capability": "deployment_specification_static_gate",
+      "artifacts": [
+        "deployment/Dockerfile",
+        "deployment/compose.yaml",
+        "deployment/kubernetes.yaml",
+        "deployment/observability.compose.yaml",
+        "deployment/observability/prometheus.yml",
+        "deployment/observability/grafana-datasources.yml",
+        "deployment/observability/otel-collector.yml",
+        "scripts/verify_deployment_assets.py",
+        "docs/observability_and_deployment.md"
+      ]
+    },
+    {
+      "capability": "hardened_docker_runtime_persistence_and_recreation_smoke",
+      "artifacts": [
+        "scripts/run_container_smoke.py",
+        "work/container_smoke_20260803.json"
+      ]
+    },
+    {
+      "capability": "local_prometheus_grafana_otel_compose_smoke",
+      "artifacts": [
+        "scripts/run_observability_smoke.py",
+        "work/observability_smoke_20260803.json"
+      ]
+    },
+    {
+      "capability": "temporary_kind_apply_persistence_rollout_and_rollback_smoke",
+      "artifacts": [
+        "scripts/run_kind_kubernetes_smoke.py",
+        "work/kubernetes_smoke_20260803.json"
+      ]
+    }
+  ],
+  "validation": {
+    "command": "python -m pytest -q -W error",
+    "observed_result": "41_tests_passed_on_windows_with_prior_40_case_wsl2_matrix_retained",
+    "environment": "python_3_12_13_windows_docker_desktop_linux_containers_kind_kubernetes_1_36_1_and_prior_python_3_14_4_wsl2",
+    "report": "validation_report.md"
+  },
+  "rest_async_api_validation": {
+    "command": "python scripts/run_api_smoke.py --output work/api_smoke_20260803.json",
+    "raw_report": "work/api_smoke_20260803.json",
+    "raw_report_sha256": "08ef5e811edc6e74cabee8f7bb92970d797dfd3180b1bc00dc99e42bf222c10a",
+    "transport": "tcp_http_uvicorn",
+    "observed_result": "pass",
+    "platform_test_result": "40_tests_passed_on_windows_and_wsl2_linux",
+    "scope": "local_single_process_smoke_not_production_sla"
+  },
+  "local_load_validation": {
+    "command": "python -m reliable_multi_agent_runtime load-test --db work/local_capacity_benchmark_evidence_2026_08_02.sqlite --output work/local_capacity_benchmark_2026_08_02.json --run-id local_capacity_evidence_20260802 --tasks-per-step 100 --max-in-flight 8 --max-waiting-queue 16 --deadline-seconds 5 --synthetic-work-ms 10",
+    "raw_report": "work/local_capacity_benchmark_local_capacity_evidence_20260802_20260802T121731166121Z_p41176.json",
+    "raw_report_sha256": "c8ec7543a7988923a2950ad0c828d860aa0468952069b55a5b7272102f704015",
+    "latest_run_alias_at_validation_time": "work/local_capacity_benchmark_2026_08_02.json",
+    "run_instance_id": "local_capacity_evidence_20260802_20260802T121731166121Z_p41176",
+    "scope": "single_process_synthetic_local_sqlite_not_production_sla",
+    "environment": "windows_11_cpython_3_12_8_sqlite_3_45_3_32_logical_cpus",
+    "fixed_client_concurrency_steps": [1, 10, 50, 100],
+    "repeatability_boundary": "command_and_contract_are_rerunnable_but_exact_admission_counts_vary_with_thread_scheduling",
+    "integrity_verification": {
+      "command": "python scripts/verify_load_evidence.py",
+      "observed_result": "pass"
+    },
+    "aggregate_counts": {
+      "success": 248,
+      "rejected": 152,
+      "timed_out": 0,
+      "cancelled": 0,
+      "error": 0,
+      "sqlite_lock_errors": 0,
+      "event_replay_passed": 248
+    }
+  },
+  "local_deployment_validation": {
+    "image_id": "sha256:3bcf6b47fcd30f91cd1e87a171a0cef1ca04375854ad09ad672526006ce4e80e",
+    "container_smoke": {
+      "observed_result": "pass",
+      "raw_report": "work/container_smoke_20260803.json",
+      "raw_report_sha256": "ad2313af0455cae7e936ef5b0ace8b096cffd05743bf85837e7dc5902b08b530"
+    },
+    "observability_compose_smoke": {
+      "observed_result": "pass",
+      "raw_report": "work/observability_smoke_20260803.json",
+      "raw_report_sha256": "e7080106a24a316981130b9f32b6544ad9e90e9558e35bfaa3ed1aaa6e91cde1"
+    },
+    "temporary_kind_smoke": {
+      "observed_result": "pass",
+      "raw_report": "work/kubernetes_smoke_20260803.json",
+      "raw_report_sha256": "98d36031225aff9852f497c42e069735cfc7a501be2a32ff4008788f35df1036"
+    },
+    "scope": "single_host_local_validation_not_production_cloud_ha_tls_iam_or_sla"
+  },
+  "unsupported_claims": [
+    "candidate_authorship_or_mastery",
+    "production_deployment",
+    "enterprise_customer_delivery",
+    "production_high_concurrency_or_sla",
+    "distributed_or_multi_process_capacity",
+    "distributed_exactly_once",
+    "real_llm_quality",
+    "production_provider_failover_or_distributed_circuit_breaker",
+    "production_opentelemetry_prometheus_grafana_operations_or_alerting",
+    "production_or_managed_kubernetes_deployment",
+    "production_shared_langgraph_checkpointer_or_failover",
+    "production_iam_tls_distributed_job_queue_or_api_sla"
+  ]
+}

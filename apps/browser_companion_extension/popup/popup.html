@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>职业代理浏览器伴侣</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand-mark">职</div>
+        <div>
+          <h1>职业代理浏览器伴侣</h1>
+          <p>只读观察，不刷新、不点击、不发送</p>
+        </div>
+      </header>
+
+      <section class="status-card">
+        <div class="status-row">
+          <span class="status-dot" id="status-dot"></span>
+          <strong id="status-text">等待BOSS页面</strong>
+        </div>
+        <dl>
+          <div><dt>页面</dt><dd id="page-type">—</dd></div>
+          <div><dt>未读提示</dt><dd id="unread-count">0</dd></div>
+          <div><dt id="item-count-label">本次搜索累计岗位</dt><dd id="job-count">0</dd></div>
+          <div><dt>最近变化</dt><dd id="observed-at">—</dd></div>
+          <div><dt>本机桥接</dt><dd id="native-bridge">未连接</dd></div>
+          <div><dt>模拟发送</dt><dd id="preflight-state">无任务</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2 id="context-title">当前页面摘要</h2>
+        <div id="job-list" class="job-list">
+          <p class="empty">打开BOSS岗位页面后，这里会显示本地观察结果。</p>
+        </div>
+      </section>
+
+      <button id="clear-events" type="button">清空本地观察记录</button>
+      <p class="privacy-note">真实发送在当前构建中被锁定；模拟发送不会填写或点击页面。</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

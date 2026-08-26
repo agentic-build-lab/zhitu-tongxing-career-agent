@@ -1,0 +1,41 @@
+{
+  "contract_version": "candidate_project_evidence_manifest_v1",
+  "artifact_status": "implemented_by_codex_assistance_pending_candidate_review",
+  "candidate_contribution_confirmed": false,
+  "resume_use_authorized": false,
+  "production_deployed": false,
+  "enterprise_customer_evidence": false,
+  "data_boundary": "self_authored_synthetic_dxf_pdf_and_process_cards_only",
+  "execution_boundary": "mock_connectors_only_no_enterprise_or_machine_control",
+  "capability_evidence": [
+    {"capability": "bounded_ascii_dxf_text_parser_with_handle_provenance", "artifacts": ["src/industrial_drawing_process_workbench/parsers.py", "fixtures/synthetic_pump_shaft_v1.dxf", "tests/test_workbench.py"]},
+    {"capability": "actual_synthetic_pdf_generation_extraction_and_page_provenance", "artifacts": ["scripts/build_synthetic_pdf.py", "../../output/pdf/synthetic_pump_shaft_drawing_v1.pdf", "src/industrial_drawing_process_workbench/parsers.py", "tests/test_workbench.py"]},
+    {"capability": "cross_source_revision_material_dimension_and_feature_conflict_gate", "artifacts": ["src/industrial_drawing_process_workbench/parsers.py", "tests/test_workbench.py"]},
+    {"capability": "versioned_synthetic_process_knowledge_with_citations", "artifacts": ["fixtures/process_knowledge.json", "src/industrial_drawing_process_workbench/knowledge.py"]},
+    {"capability": "explicit_process_agent_state_flow_and_human_review", "artifacts": ["src/industrial_drawing_process_workbench/workflow.py", "tests/test_workbench.py"]},
+    {"capability": "mock_cad_plm_mes_erp_idempotency_partial_failure_and_compensation", "artifacts": ["src/industrial_drawing_process_workbench/adapters.py", "tests/test_workbench.py"]},
+    {"capability": "fixed_extraction_retrieval_safety_and_integration_evaluation", "artifacts": ["src/industrial_drawing_process_workbench/evaluation.py", "tests/test_evaluation.py", "work/evaluation_report.json"]}
+  ],
+  "validation": {
+    "pdf_build_command": "python scripts/build_synthetic_pdf.py --output ../../output/pdf/synthetic_pump_shaft_drawing_v1.pdf",
+    "test_command": "python -m pytest -q -W error",
+    "evaluation_command": "$env:PYTHONPATH='src'; python -m industrial_drawing_process_workbench --output work/evaluation_report.json",
+    "observed_result": "10_tests_passed_and_all_11_fixed_evaluation_checks_passed",
+    "pdf_sha256": "b051abf3bd36a8cb8a5847a46199135322685ec3ca61b102ac4afaf37c1f342f",
+    "dxf_sha256": "cab057bf7e8f5d14282274f0f9557bec17c660bb40019cb5bc4d55a8af9ad099",
+    "evaluation_report_sha256": "2218cf1beed3a1480a9c8ae090226f1ae7f7dfbfaa722574037886ec4a22f0d9",
+    "pdf_visual_review": "pass_one_page_no_clipping_or_overlap",
+    "report": "../../outputs/industrial_drawing_process_workbench_validation_2026_08_03.md"
+  },
+  "unsupported_claims": [
+    "candidate_authorship_or_mastery",
+    "paifang_customer_project",
+    "real_enterprise_drawing_processing",
+    "general_dwg_or_dxf_compatibility",
+    "ocr_or_geometric_cad_understanding",
+    "real_cad_cam_mes_plm_erp_integration",
+    "production_deployment_or_delivery",
+    "industrial_process_correctness",
+    "two_years_work_experience"
+  ]
+}

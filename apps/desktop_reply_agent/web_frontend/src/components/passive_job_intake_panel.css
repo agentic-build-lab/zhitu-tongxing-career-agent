@@ -1,0 +1,112 @@
+.passive-job-intake {
+  display: grid;
+  gap: 12px;
+  border: 1px solid #bcd9cd;
+  border-radius: 14px;
+  background: #f5fbf8;
+  padding: 14px;
+}
+
+.passive-job-intake > header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  color: #175d48;
+}
+
+.passive-job-intake p { margin: 3px 0 0; }
+
+.passive-job-intake form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid #d7e8e0;
+  padding-top: 12px;
+}
+
+.passive-job-intake label {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  color: #526579;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.passive-job-intake label.is-wide { grid-column: 1 / -1; }
+
+.passive-job-intake :is(input, select, textarea) {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd8d2;
+  border-radius: 9px;
+  background: #fff;
+  color: #172033;
+  padding: 9px 10px;
+  font: inherit;
+  font-weight: 500;
+}
+
+.passive-job-intake textarea { resize: vertical; line-height: 1.55; }
+
+.passive-job-submit {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  color: #175d48;
+  font-size: 0.78rem;
+}
+
+.passive-pipeline-result {
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid #d7e8e0;
+  padding-top: 12px;
+}
+
+.passive-pipeline-result > small { color: #6c7a8d; }
+
+.passive-pipeline-result ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 7px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passive-pipeline-result li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  border: 1px solid #d9e4df;
+  border-radius: 9px;
+  background: #fff;
+  padding: 8px 9px;
+  font-size: 0.76rem;
+}
+
+.passive-pipeline-result li small {
+  grid-column: 1 / -1;
+  color: #6b788a;
+}
+
+.passive-pipeline-result li[data-state="ready"] b { color: #187151; }
+
+.passive-pipeline-result > p {
+  color: #175d48;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+@media (max-width: 680px) {
+  .passive-job-intake > header,
+  .passive-job-intake form,
+  .passive-job-submit { grid-template-columns: 1fr; }
+  .passive-job-intake > header > button { width: 100%; }
+  .passive-job-intake label.is-wide,
+  .passive-job-submit { grid-column: auto; }
+}

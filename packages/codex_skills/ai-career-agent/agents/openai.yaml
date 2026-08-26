@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 职业代理"
+  short_description: "让 Codex 安全处理资料、岗位、简历、面试与 Offer"
+  default_prompt: "使用 $ai-career-agent 读取增量职业上下文，完成下一项有来源、可复核的求职任务。"

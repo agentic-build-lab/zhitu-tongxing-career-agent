@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: reliable-runtime-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reliable-multi-agent-runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reliable-multi-agent-runtime
+  template:
+    metadata:
+      labels:
+        app: reliable-multi-agent-runtime
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: runtime
+          image: reliable-multi-agent-runtime:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: RELIABLE_RUNTIME_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: reliable-runtime-secrets
+                  key: api-key
+            - name: RELIABLE_RUNTIME_DATABASE
+              value: /data/runtime.sqlite
+            - name: RELIABLE_RUNTIME_API_JOB_DATABASE
+              value: /data/api_jobs.sqlite
+            - name: RELIABLE_RUNTIME_API_WORKERS
+              value: "2"
+            - name: RELIABLE_RUNTIME_API_QUEUE_CAPACITY
+              value: "16"
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          volumeMounts:
+            - name: runtime-data
+              mountPath: /data
+            - name: temporary-files
+              mountPath: /tmp
+      volumes:
+        - name: runtime-data
+          persistentVolumeClaim:
+            claimName: reliable-runtime-data
+        - name: temporary-files
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reliable-multi-agent-runtime
+spec:
+  selector:
+    app: reliable-multi-agent-runtime
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

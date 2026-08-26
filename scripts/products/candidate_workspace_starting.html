@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>正在打开职途同行</title>
+    <style>
+      :root {
+        font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 16% 14%, rgba(79, 110, 247, 0.15), transparent 34%),
+          radial-gradient(circle at 88% 86%, rgba(36, 179, 151, 0.13), transparent 34%),
+          #f3f6fb;
+      }
+      main {
+        width: min(520px, 100%);
+        padding: 42px 40px 38px;
+        border: 1px solid rgba(117, 133, 166, 0.18);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 22px 60px rgba(29, 45, 78, 0.12);
+        text-align: center;
+      }
+      .mark {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 22px;
+        display: block;
+        border-radius: 22px;
+        object-fit: cover;
+        box-shadow: 0 14px 30px rgba(12, 128, 135, 0.2);
+      }
+      h1 { margin: 0; font-size: 25px; letter-spacing: -0.02em; }
+      p { margin: 12px 0 0; color: #68738a; font-size: 15px; line-height: 1.7; }
+      .progress {
+        height: 7px;
+        margin: 28px 0 14px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e8edf6;
+      }
+      .progress::after {
+        content: "";
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #12a8a3, #71d7d1);
+        animation: travel 1.15s ease-in-out infinite alternate;
+      }
+      #status { min-height: 24px; font-size: 13px; color: #7a8498; }
+      @keyframes travel { from { transform: translateX(-12%); } to { transform: translateX(150%); } }
+      @media (prefers-reduced-motion: reduce) { .progress::after { animation-duration: 2.4s; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="mark" src="../../assets/branding/zhitu-tongxing-app-icon.png" alt="" />
+      <h1>正在打开职途同行</h1>
+      <p>本地服务正在准备，很快会自动进入工作台。</p>
+      <div class="progress" aria-hidden="true"></div>
+      <div id="status" role="status">正在启动…</div>
+    </main>
+    <script>
+      (() => {
+        const workspaceUrl = "http://127.0.0.1:4328/";
+        const status = document.getElementById("status");
+        const startedAt = Date.now();
+
+        function probe() {
+          const image = new Image();
+          const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+          image.onload = () => window.location.replace(workspaceUrl);
+          image.onerror = () => window.setTimeout(probe, 300);
+          image.src = `${workspaceUrl}brand/zhitu-tongxing-app-icon.png?launcher_probe=${Date.now()}`;
+          status.textContent = elapsed < 12
+            ? `正在启动本地服务（${elapsed} 秒）…`
+            : "启动时间比平时稍长，请继续稍候…";
+        }
+
+        probe();
+      })();
+    </script>
+  </body>
+</html>

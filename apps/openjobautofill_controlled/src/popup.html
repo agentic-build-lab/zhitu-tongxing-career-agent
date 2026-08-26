@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>求职者系统 · 网申助手</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">申</div>
+        <div class="brand-copy">
+          <p class="eyebrow">求职者系统 · 本机工具</p>
+          <h1>网申助手</h1>
+          <p>长表资料预填与人工复核</p>
+        </div>
+        <button id="openOptions" class="icon-button" type="button">资料设置</button>
+      </header>
+
+      <section id="pageSupport" class="support-card" aria-live="polite">
+        <span class="support-dot" aria-hidden="true"></span>
+        <div><strong id="supportTitle">正在识别当前页面</strong><p id="supportDetail">请稍候。</p></div>
+      </section>
+
+      <section class="readiness-grid" aria-label="本机资料状态">
+        <article class="readiness-card">
+          <span class="card-icon" aria-hidden="true">资</span>
+          <div><strong id="profileTitle">正在读取资料</strong><p id="profileDetail">不会在弹窗显示具体值</p></div>
+        </article>
+        <article class="readiness-card">
+          <span class="card-icon resume" aria-hidden="true">附</span>
+          <div><strong id="resumeTitle">尚未保存默认简历</strong><p id="resumeDetail">支持 PDF、DOCX，最大 10 MB</p></div>
+        </article>
+      </section>
+
+      <section class="resume-actions">
+        <label class="file-button" for="resumeFile">选择默认简历</label>
+        <input id="resumeFile" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+        <button id="clearResumeBtn" class="text-button" type="button">移除附件</button>
+      </section>
+
+      <button id="startAutofillBtn" class="primary-action" type="button">
+        <span>扫描并预填当前页</span>
+        <small>不会自动点击下一步或提交</small>
+      </button>
+
+      <div class="secondary-actions">
+        <button id="showProfilePanelBtn" type="button">打开待处理资料</button>
+        <button id="clearMarksBtn" type="button">清除页面标记</button>
+      </div>
+
+      <section class="status-card">
+        <div id="status" role="status">绿色表示已填写，橙色表示需要本人确认。</div>
+      </section>
+
+      <details class="scope-note">
+        <summary>适用范围与安全边界</summary>
+        <p>用于国企、校招、企业官网及常见招聘系统的长表网申。BOSS 与智联继续由求职者系统的专用连接器处理；验证码、声明和最终提交始终交给本人。</p>
+      </details>
+    </main>
+
+    <script src="./popup.js"></script>
+  </body>
+</html>

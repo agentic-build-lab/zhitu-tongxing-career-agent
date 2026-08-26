@@ -1,0 +1,24 @@
+server:
+  shutdown: graceful
+
+spring:
+  application:
+    name: java-agent-gateway
+  lifecycle:
+    timeout-per-shutdown-phase: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+agent-gateway:
+  runtime-base-url: ${AGENT_RUNTIME_BASE_URL:http://127.0.0.1:8000}
+  inbound-api-key: ${JAVA_AGENT_GATEWAY_API_KEY:}
+  upstream-api-key: ${RELIABLE_RUNTIME_API_KEY:}
+  connect-timeout: ${AGENT_GATEWAY_CONNECT_TIMEOUT:500ms}
+  request-timeout: ${AGENT_GATEWAY_REQUEST_TIMEOUT:2s}
+  retry-backoff: ${AGENT_GATEWAY_RETRY_BACKOFF:50ms}
+  max-attempts: ${AGENT_GATEWAY_MAX_ATTEMPTS:3}
+  max-concurrent-upstream: ${AGENT_GATEWAY_MAX_CONCURRENT:8}

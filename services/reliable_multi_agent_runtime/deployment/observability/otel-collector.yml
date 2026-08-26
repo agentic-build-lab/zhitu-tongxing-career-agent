@@ -1,0 +1,24 @@
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: reliable_runtime_via_otel
+          scrape_interval: 2s
+          metrics_path: /metrics
+          static_configs:
+            - targets: ["reliable_runtime:8080"]
+
+exporters:
+  debug:
+    verbosity: basic
+
+service:
+  extensions: [health_check]
+  pipelines:
+    metrics:
+      receivers: [prometheus]
+      exporters: [debug]

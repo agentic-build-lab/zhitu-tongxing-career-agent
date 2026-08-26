@@ -1,0 +1,40 @@
+{
+  "contract_version": "candidate_project_evidence_manifest_v1",
+  "artifact_status": "implemented_by_codex_assistance_pending_candidate_review",
+  "candidate_contribution_confirmed": false,
+  "resume_use_authorized": false,
+  "production_deployed": false,
+  "enterprise_customer_evidence": false,
+  "paid_or_online_provider_required": false,
+  "data_boundary": "fixed_synthetic_fixtures_only",
+  "execution_boundary": "advisory_only_no_scada_or_ems_write",
+  "capability_evidence": [
+    {"capability": "market_requirement_to_artifact_traceability", "artifacts": ["references/requirement_traceability.md", "README.md"]},
+    {"capability": "typed_alarm_contract_timezone_validation_and_lineage", "artifacts": ["src/power_operations_incident_copilot/models.py", "tests/test_copilot.py"]},
+    {"capability": "idempotent_duplicate_and_out_of_order_event_correlation", "artifacts": ["src/power_operations_incident_copilot/core.py", "tests/test_copilot.py"]},
+    {"capability": "versioned_knowledge_citations_and_recommendation_fingerprint", "artifacts": ["fixtures/knowledge_base.json", "src/power_operations_incident_copilot/core.py"]},
+    {"capability": "site_acl_and_fail_closed_safety_boundary", "artifacts": ["src/power_operations_incident_copilot/core.py", "tests/test_copilot.py"]},
+    {"capability": "human_approval_bound_to_exact_advisory_and_knowledge", "artifacts": ["src/power_operations_incident_copilot/core.py", "tests/test_copilot.py"]},
+    {"capability": "hash_chained_audit_and_replay", "artifacts": ["src/power_operations_incident_copilot/audit.py", "tests/test_copilot.py"]},
+    {"capability": "bounded_nonblocking_admission_and_backpressure", "artifacts": ["src/power_operations_incident_copilot/core.py", "tests/test_copilot.py"]},
+    {"capability": "fixed_synthetic_failure_injection_and_offline_evaluation", "artifacts": ["fixtures/scenarios.json", "src/power_operations_incident_copilot/evaluation.py", "tests/test_evaluation.py", "work/evaluation_report.json"]}
+  ],
+  "validation": {
+    "test_command": "python -m pytest -q -W error",
+    "evaluation_command": "$env:PYTHONPATH='src'; python -m power_operations_incident_copilot --output work/evaluation_report.json",
+    "observed_result": "13_tests_passed_and_4_of_4_fixed_synthetic_scenarios_passed",
+    "evaluation_report_sha256": "8d61cca0dc9e9d7ffbd2620b27a9586a01c26689e0536d1e02dca5fe0a330656",
+    "report": "../../outputs/power_operations_incident_copilot_validation_2026_08_03.md"
+  },
+  "unsupported_claims": [
+    "candidate_authorship_or_mastery",
+    "real_power_customer_project",
+    "beijing_xj_delivery",
+    "production_deployment",
+    "scada_or_ems_integration",
+    "physical_control_execution",
+    "power_industry_employment_experience",
+    "production_accuracy_or_sla",
+    "electrical_safety_certification"
+  ]
+}

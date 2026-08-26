@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+work/*.sqlite
+work/*.sqlite-shm
+work/*.sqlite-wal
+

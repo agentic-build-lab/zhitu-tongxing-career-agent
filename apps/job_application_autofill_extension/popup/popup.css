@@ -1,0 +1,26 @@
+:root { font-family: Inter, "Microsoft YaHei", system-ui, sans-serif; color: #172033; background: #f5f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 390px; }
+main { padding: 16px; display: grid; gap: 12px; }
+header { display: flex; align-items: center; gap: 10px; }
+header > span { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: #3768d8; color: #fff; font-size: 1.1rem; font-weight: 900; }
+h1 { margin: 0; font-size: 1rem; }
+header p { margin: 3px 0 0; color: #6c778a; font-size: .72rem; }
+.status, .resume-status, .result { border: 1px solid #d9e1ee; border-radius: 12px; background: #fff; padding: 11px 12px; }
+.status.ready { border-color: #b9d9cc; background: #eef9f5; color: #175d48; }
+.status p { margin: 4px 0 0; font-size: .76rem; color: inherit; }
+.file-button, button { min-height: 42px; border: 1px solid #3768d8; border-radius: 10px; background: #3768d8; color: #fff; display: flex; align-items: center; justify-content: center; padding: 0 12px; font: inherit; font-weight: 800; cursor: pointer; }
+.file-button.secondary { border-color: #bdc9dc; background: #fff; color: #29466f; }
+.file-button input { display: none; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+.resume-status { padding: 9px 11px; color: #657187; font-size: .76rem; }
+.result { display: grid; gap: 7px; }
+.result[hidden] { display: none; }
+.result strong { font-size: .84rem; }
+.result dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.result dl div { border-radius: 8px; background: #f4f6fa; padding: 7px; text-align: center; }
+.result dt { font-size: .64rem; color: #748096; }
+.result dd { margin: 3px 0 0; font-weight: 900; }
+.result p { margin: 0; color: #7a4f13; font-size: .72rem; }
+button.clear { border-color: transparent; background: transparent; color: #8c3841; min-height: 30px; font-size: .75rem; }
+.boundary { margin: 0; border-top: 1px solid #dfe5ef; padding-top: 10px; color: #69758a; font-size: .7rem; line-height: 1.5; }

@@ -1,0 +1,26 @@
+{
+  "contract_version": "java_agent_gateway_evidence_manifest_v1",
+  "artifact_status": "implemented_pending_candidate_review",
+  "candidate_confirmation_required": true,
+  "resume_authorized": false,
+  "entrypoints": [
+    "src/main/java/com/candidate/gateway/AgentGatewayApplication.java",
+    "src/main/java/com/candidate/gateway/web/GatewayController.java",
+    "src/main/java/com/candidate/gateway/service/RuntimeGatewayService.java",
+    "src/main/java/com/candidate/gateway/runtime/JdkRuntimeClient.java"
+  ],
+  "tests": [
+    "src/test/java/com/candidate/gateway/AgentGatewayApplicationTest.java",
+    "src/test/java/com/candidate/gateway/runtime/JdkRuntimeClientTest.java",
+    "src/test/java/com/candidate/gateway/service/RuntimeGatewayServiceTest.java"
+  ],
+  "real_smoke": {
+    "runner": "scripts/run_cross_language_smoke.py",
+    "raw_evidence": "work/cross_language_smoke_20260803_pass.json",
+    "result": "pass"
+  },
+  "reports": [
+    "../../outputs/java_agent_gateway_validation_2026_08_03.md",
+    "../../outputs/java_agent_gateway_validation_2026_08_03.json"
+  ]
+}

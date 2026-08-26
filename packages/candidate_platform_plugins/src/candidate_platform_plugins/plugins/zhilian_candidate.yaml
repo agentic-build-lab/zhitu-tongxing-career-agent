@@ -1,0 +1,27 @@
+name: zhilian_candidate
+display_name: 智联招聘（候选人端）
+version: "1.0.0"
+author: ai_career_agent
+description: "智联招聘候选人端：独立项目浏览器只读发现、详情核验、默认简历预检和活动授权内的单次投递。"
+countries: [CN]
+website: https://www.zhaopin.com
+allowed_domains:
+  - zhaopin.com
+capabilities:
+  - collect_jobs
+  - fill_application
+requires_login: true
+login_url: https://www.zhaopin.com/
+search_url: "https://www.zhaopin.com/"
+
+collection_prompt: |
+  在智联项目专属直连浏览器中搜索：{titles}。
+  目标地点：{locations}。最多整理 {max_jobs} 个岗位。
+  只读取岗位卡片和详情，不投递、不沟通；验证码、真人验证、登录失效、风控或页面含义不唯一时立即停止。
+
+apply_prompt: |
+  仅核验已经绑定的智联岗位：{job_url}。
+  岗位：{job_title}
+  公司：{company}
+  默认简历：{resume_path}
+  可准备申请，但在最终投递动作前停止并输出预览。

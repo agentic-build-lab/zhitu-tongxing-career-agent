@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "browser-companion-native-host"
+version = "0.1.0"
+description = "Native Messaging bridge for the local AI career browser companion."
+requires-python = ">=3.11"
+dependencies = [
+  "desktop-reply-agent==0.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+build = ["pyinstaller>=6.10,<7"]
+
+[project.scripts]
+browser-companion-native-host = "browser_companion_native_host.host:main"
+browser-companion-actions = "browser_companion_native_host.cli:main"
+career-agent = "browser_companion_native_host.codex_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

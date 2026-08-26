@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "candidate_workspace_product_boundary_v2",
+  "repositoryStrategy": "standalone_product_workspace",
+  "product": {
+    "productId": "candidate_workspace",
+    "displayName": "职途同行",
+    "stableLauncher": "scripts/products/open_candidate_workspace.ps1",
+    "legacyLauncher": "scripts/open_candidate_web_workspace.ps1",
+    "primaryCodeRoots": [
+      "apps/desktop_reply_agent",
+      "apps/career_agent_api",
+      "apps/career_agent_mcp",
+      "apps/career_agent_evals",
+      "apps/browser_companion_native_host",
+      "apps/browser_companion_extension",
+      "packages/candidate_platform_plugins",
+      "services/candidate_application_executor"
+    ],
+    "runtimeDataRoot": "D:/ChatGPT/candidate_system_data",
+    "loopbackPort": 4328,
+    "externalWriteBoundary": "candidate_platform_serial_controller"
+  },
+  "forbiddenProductRoots": [
+    "apps/recruiter_workspace",
+    "packages/recruitment_core",
+    "apps/korean_fandom_customer_service",
+    "packages/customer_service_core",
+    "packages/merchant_configuration",
+    "packages/korean_fandom_sales",
+    "packages/home_appliance_retail_sales"
+    ,"packages/versioned_hybrid_retrieval"
+  ],
+  "forbiddenProductImports": [
+    "recruiter_workspace",
+    "recruitment_core",
+    "korean_fandom_customer_service",
+    "customer_service_core",
+    "merchant_configuration",
+    "korean_fandom_sales",
+    "home_appliance_retail_sales",
+    "versioned_hybrid_retrieval"
+  ],
+  "mustRemainIsolated": [
+    "domain_databases",
+    "browser_profiles_and_accounts",
+    "external_write_ledgers",
+    "business_prompts_and_policies"
+  ]
+}

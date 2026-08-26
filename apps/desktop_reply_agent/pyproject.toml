@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desktop-reply-agent"
+version = "0.1.0"
+description = "Local-first OCR desktop reply engine with pluggable chat profiles and human review."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "candidate-platform-plugins==0.1.0",
+  "keyring>=25,<27",
+]
+
+[project.optional-dependencies]
+desktop = [
+  "httpx>=0.27,<1",
+  "pillow>=10.4,<13",
+  "playwright>=1.50,<2",
+  "pyautogui>=0.9.54,<1",
+  "pyperclip>=1.9,<2",
+  "psutil>=7,<8",
+  "pywinauto>=0.6.9,<1",
+  "python-docx>=1.2,<2",
+  "pypdf>=5,<7",
+  "pytesseract>=0.3.13,<1",
+  "reportlab>=4.4,<5",
+  "zai-sdk==0.2.3",
+]
+dev = [
+  "pytest>=8,<10",
+]
+
+[project.scripts]
+desktop-reply-agent = "desktop_reply_agent.__main__:main"
+candidate-automation = "desktop_reply_agent.candidate_automation_cli:main"
+zhilian-auto-apply = "desktop_reply_agent.zhilian_auto_apply_cli:main"
+parallel-job-automation = "desktop_reply_agent.parallel_job_automation_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

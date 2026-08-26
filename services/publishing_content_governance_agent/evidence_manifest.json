@@ -1,0 +1,29 @@
+{
+  "project": "publishing_content_governance_agent",
+  "state": "verified_repository_asset_pending_candidate_review",
+  "dataBoundary": "synthetic content and metadata only; no company/customer data; no external publishing adapter",
+  "requirements": [
+    "requirement_58caf807449fa818142a",
+    "requirement_4e6d8ef3c1ba798cd4eb",
+    "requirement_a24e532e56d98d3d5765"
+  ],
+  "artifacts": [
+    "src/publishing_content_governance_agent/workflow.py",
+    "src/publishing_content_governance_agent/evaluation.py",
+    "fixtures/eval_cases.json",
+    "tests/test_workflow.py",
+    "tests/test_evaluation.py",
+    "work/evaluation.json",
+    "candidate_contribution_manifest.md"
+  ],
+  "unsupported": [
+    "real commercial value",
+    "production deployment or team collaboration",
+    "Spring Cloud or JVM tuning",
+    "TensorFlow",
+    "real LLM fine-tuning",
+    "candidate personal proficiency"
+  ],
+  "candidateConfirmationRequired": true,
+  "resumeAuthorized": false
+}

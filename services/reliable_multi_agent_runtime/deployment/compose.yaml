@@ -1,0 +1,25 @@
+services:
+  reliable_runtime:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    image: reliable-multi-agent-runtime:local
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      RELIABLE_RUNTIME_API_KEY: ${RELIABLE_RUNTIME_API_KEY:?set RELIABLE_RUNTIME_API_KEY}
+      RELIABLE_RUNTIME_DATABASE: /data/runtime.sqlite
+      RELIABLE_RUNTIME_API_JOB_DATABASE: /data/api_jobs.sqlite
+      RELIABLE_RUNTIME_API_WORKERS: ${RELIABLE_RUNTIME_API_WORKERS:-2}
+      RELIABLE_RUNTIME_API_QUEUE_CAPACITY: ${RELIABLE_RUNTIME_API_QUEUE_CAPACITY:-16}
+    volumes:
+      - runtime_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  runtime_data:

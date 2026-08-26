@@ -1,0 +1,132 @@
+import type {
+  CandidateCommuteAssessment,
+  CandidateLocationPreferencesSnapshot,
+} from "./api";
+
+const BEIJING_CATALOG_SOURCE = "https://mzj.beijing.gov.cn/art/2026/7/16/art_9984_692516.html";
+const BEIJING = {
+  code: "110000",
+  name: "北京市",
+  catalogSource: BEIJING_CATALOG_SOURCE,
+  catalogAsOf: "2026-06-30",
+};
+const HAIDIAN = {
+  code: "110108",
+  name: "海淀区",
+  catalogSource: BEIJING_CATALOG_SOURCE,
+  catalogAsOf: "2026-06-30",
+};
+
+export const candidateLocationDemoSnapshot: CandidateLocationPreferencesSnapshot = {
+  contractVersion: "1.0",
+  profileId: "primary",
+  fingerprints: {
+    recruitmentProcess: "1".repeat(64),
+    locationAnchors: "2".repeat(64),
+    preferredRegions: "3".repeat(64),
+    commute: "4".repeat(64),
+  },
+  recruitmentProcessPreference: {
+    profileId: "primary",
+    version: 1,
+    interviewModes: ["online", "hybrid"],
+    maxInterviewRounds: 4,
+    acceptsWrittenTest: true,
+    writtenTestTypes: ["coding", "take_home", "case_study"],
+    takeHomeMaxMinutes: 180,
+    onsiteTravelWillingness: "local_only",
+    interviewAutoSchedulingEnabled: false,
+    interviewTimezone: "Asia/Shanghai",
+    interviewAvailabilityWindows: [],
+    interviewPreferredTimePeriods: ["morning", "afternoon"],
+    interviewDefaultDurationMinutes: 60,
+    interviewMinimumGapMinutes: 120,
+    interviewMaxPerDay: 1,
+    separateOnsiteLocationsByDay: true,
+    actor: "user",
+    source: "strategy",
+    createdAt: "2026-08-01T08:00:00+08:00",
+  },
+  candidateLocationAnchors: [{
+    anchorId: "demo_location_anchor_primary",
+    profileId: "primary",
+    version: 1,
+    label: "常用出发位置",
+    country: { code: "CN", name: "中国", catalogSource: "builtin_iso_3166_country_catalog", catalogAsOf: "2026-06-30" },
+    province: BEIJING,
+    city: BEIJING,
+    district: HAIDIAN,
+    county: null,
+    savedPrecision: "district",
+    hasPrivateLocation: false,
+    actor: "user",
+    source: "strategy",
+    createdAt: "2026-08-01T08:00:00+08:00",
+  }],
+  preferredRegions: [{
+    regionId: "demo_preferred_region_beijing",
+    profileId: "primary",
+    version: 1,
+    country: { code: "CN", name: "中国", catalogSource: "builtin_iso_3166_country_catalog", catalogAsOf: "2026-06-30" },
+    province: BEIJING,
+    city: BEIJING,
+    district: null,
+    county: null,
+    priority: 1,
+    acceptsRemote: true,
+    actor: "user",
+    source: "strategy",
+    createdAt: "2026-08-01T08:00:00+08:00",
+  }],
+  commutePreference: {
+    profileId: "primary",
+    version: 1,
+    nearbySearchEnabled: true,
+    maxOneWayMinutes: 60,
+    transportModes: ["public_transit", "walking"],
+    maxTransfers: 2,
+    onsiteDaysPerWeek: 3,
+    commuteWeight: 25,
+    actor: "user",
+    source: "strategy",
+    createdAt: "2026-08-01T08:00:00+08:00",
+  },
+  authorizations: {
+    locationStorage: [{
+      authorizationId: "demo_location_storage_authorization",
+      profileId: "primary",
+      maxPrecision: "district",
+      purpose: "仅在本机保存区县级求职位置，用于岗位筛选",
+      status: "granted",
+      grantedAt: "2026-08-01T08:00:00+08:00",
+      revokedAt: "",
+      purgedAt: "",
+    }],
+    route: [],
+  },
+  providerCapabilities: [],
+  privacy: {
+    exactLocationReturned: false,
+    modelContextIncludesExactLocation: false,
+  },
+};
+
+export function candidateUnavailableCommuteDemo(
+  opportunityId: string,
+): CandidateCommuteAssessment {
+  return {
+    assessmentId: `demo_commute_${Date.now()}`,
+    profileId: "primary",
+    opportunityId,
+    state: "administrative",
+    transportMode: "public_transit",
+    oneWayMinutesRange: null,
+    straightLineKm: null,
+    providerName: "",
+    confidence: "unknown",
+    meetsPreference: null,
+    annualCommuteHoursRange: null,
+    reasonCodes: ["provider_unavailable", "administrative_only"],
+    createdAt: new Date().toISOString(),
+  };
+}

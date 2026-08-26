@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "candidate-application-executor"
+version = "0.1.0"
+description = "Isolated browser-use executor for approved candidate application previews."
+requires-python = ">=3.11,<4"
+dependencies = [
+  "browser-use==0.12.9",
+  "candidate-platform-plugins==0.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+candidate-application-executor = "candidate_application_executor.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

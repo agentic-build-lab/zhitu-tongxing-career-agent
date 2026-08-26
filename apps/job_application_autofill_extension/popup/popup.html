@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本机网申填写助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header><span>申</span><div><h1>本机网申填写助手</h1><p>当前页预填 · 本人复核 · 不代点提交</p></div></header>
+
+      <section class="status" id="profile-status">
+        <strong>尚未导入资料</strong>
+        <p>先从求职系统“网申资料”页导出 JSON，再在这里导入。</p>
+      </section>
+
+      <label class="file-button">导入网申资料 JSON<input id="profile-file" type="file" accept="application/json,.json" /></label>
+      <label class="file-button secondary">保存默认简历 PDF / DOCX<input id="resume-file" type="file" accept="application/pdf,.pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" /></label>
+
+      <section class="resume-status" id="resume-status">尚未保存默认简历</section>
+      <button id="fill-page" type="button" disabled>扫描并预填当前页面</button>
+
+      <section class="result" id="result" hidden></section>
+      <button class="clear" id="clear-local" type="button">清空扩展中的本机副本</button>
+      <p class="boundary">只处理当前标签页；证件、声明、家庭、健康等字段仅标记待确认；BOSS 与智联请使用求职系统原有受控连接器。</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "职业代理浏览器伴侣",
+  "version": "0.4.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxJwpbKnOwtDXV9iA/DB5fpmWowojOO247v3Cjcq6+YhvuV5WgKt/pOatgYISMaq+A/YjYNUBO8oSTU23w8la5O2Za7NiyjsMGopUiN+mbI/73+DA1ihij86S+iVddInAobrxyT5WrwLqEFz32vMUP436xyTYeam41qeQVHIQNnvVBStdwDEyU/erTxiVbvPa8URqPsPAzqJRMkjG9Nvw/verQ92EuwftJ4YrW9QAD05wP5/+F+TPtpz3zskso2LX9ddaz9aWSPYVtL+BNPSWB/KKy6xTecGDM6kv29n73ENFGmIIX0KYixc+CemV+r6dvNWLpvdfczF6RnbZR25JFQIDAQAB",
+  "description": "只读观察求职者端岗位、公司和沟通变化，不刷新、不点击、不发送。",
+  "permissions": ["storage", "nativeMessaging"],
+  "background": {
+    "service_worker": "src/service_worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "职业代理浏览器伴侣",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhipin.com/*"],
+      "js": [
+        "src/platform_adapter_registry.js",
+        "src/adapters/boss_adapter.js",
+        "src/action_preflight.js",
+        "src/job_action_preflight.js",
+        "src/content_observer.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

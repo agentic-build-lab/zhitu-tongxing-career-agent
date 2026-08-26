@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+}
+
+main {
+  padding: 18px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #2f6bff, #7448ff);
+  box-shadow: 0 8px 22px rgb(72 83 255 / 25%);
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 16px;
+}
+
+header p,
+.privacy-note,
+.empty,
+article p {
+  color: #697386;
+  font-size: 12px;
+}
+
+h2 {
+  margin: 18px 0 10px;
+  font-size: 13px;
+}
+
+.status-card,
+article {
+  border: 1px solid #e5e9f2;
+  border-radius: 14px;
+  background: white;
+}
+
+.status-card {
+  padding: 14px;
+  box-shadow: 0 8px 24px rgb(25 42 78 / 6%);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #aab2c0;
+}
+
+.status-dot.active {
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgb(34 197 94 / 12%);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 0;
+}
+
+dl div {
+  min-width: 0;
+}
+
+dt {
+  color: #8a94a6;
+  font-size: 11px;
+}
+
+dd {
+  overflow: hidden;
+  margin: 3px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-list {
+  display: grid;
+  gap: 8px;
+}
+
+article {
+  padding: 10px 12px;
+}
+
+article strong {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 4px;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 9px 12px;
+  border: 1px solid #dce2ed;
+  border-radius: 10px;
+  background: white;
+  color: #475569;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #9eb4ff;
+  color: #2f5ee8;
+}
+
+.privacy-note {
+  margin-top: 10px;
+  line-height: 1.6;
+  text-align: center;
+}

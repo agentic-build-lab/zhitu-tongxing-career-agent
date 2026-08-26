@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>网申助手资料设置</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="hero-mark" aria-hidden="true">申</div>
+        <div>
+          <p class="eyebrow">求职者系统 · 网申助手</p>
+          <h1>本机网申资料</h1>
+          <p class="hint">优先从求职者系统导入已经确认的资料，只在这里补充缺项。具体值保存在本机，弹窗和状态区不展示姓名、联系方式等敏感内容。</p>
+        </div>
+      </header>
+
+      <section class="onboarding-guide card" aria-label="首次使用步骤">
+        <div>
+          <p class="eyebrow">首次使用</p>
+          <h2>导入一次，按页复用</h2>
+        </div>
+        <div class="onboarding-flow">
+          <ol class="onboarding-steps">
+            <li><strong>在系统生成资料</strong><span>进入“网申资料”，确认提取结果后生成网申助手资料。</span></li>
+            <li><strong>导入本机副本</strong><span>点击下方“导入网申助手资料”，选择系统生成的 JSON 文件。</span></li>
+            <li><strong>逐页扫描复核</strong><span>打开企业网申表单，每进入一页点击一次“扫描并预填当前页”。</span></li>
+          </ol>
+          <p class="optional-api-note">普通使用不需要配置模型。助手先用本地规则匹配；验证码、声明、高风险字段、下一步和最终提交始终需要本人处理。</p>
+        </div>
+      </section>
+
+      <section class="resume-workbench">
+        <aside class="resume-nav card">
+          <div class="side-title">资料目录</div>
+          <nav id="profileNav" class="resume-nav-list" aria-label="网申资料目录"></nav>
+        </aside>
+
+        <section class="card profile-card">
+          <div class="profile-card-head">
+            <div>
+              <h2>资料副本与缺项补充</h2>
+              <p class="hint">导入后按板块检查。大部分内容应由求职者系统统一维护；只有网站特有字段才建议在这里补充。</p>
+            </div>
+          </div>
+          <div id="profileSectionEditor" class="profile-section-editor"></div>
+          <div class="actions profile-actions">
+            <button id="importProfile" type="button">导入网申助手资料</button>
+            <button id="saveProfile" class="secondary" type="button">保存补充资料</button>
+            <button id="exportProfile" class="secondary" type="button">导出本机备份</button>
+            <button id="resetProfile" class="ghost" type="button">恢复空白模板</button>
+            <button id="clearLocalData" class="ghost danger" type="button">清空本机资料与模型设置</button>
+          </div>
+          <p id="profileFeedback" class="profile-feedback" aria-live="polite">资料加载后，编辑任意字段会在这里提示是否需要保存。</p>
+          <input id="profileFileInput" type="file" accept="application/json,.json" hidden />
+        </section>
+
+        <aside class="resume-tips card">
+          <div class="side-title">填写提示</div>
+          <div class="privacy-card">
+            <div class="privacy-title">安全边界</div>
+            <p>资料只保存在当前浏览器本机。</p>
+            <p>模型只辅助识别字段，不接收具体资料值。</p>
+            <p>助手不会点击下一步或最终提交。</p>
+          </div>
+          <div id="profileTips" class="profile-tips"></div>
+        </aside>
+      </section>
+
+      <details class="card advanced-settings">
+        <summary>
+          <span><strong>高级：模型辅助识别</strong><small>可选；本地规则已能独立工作</small></span>
+          <b>展开设置</b>
+        </summary>
+        <form id="settingsForm" class="advanced-form">
+          <p class="hint">只在复杂自定义表单上启用。发送的是字段名称和结构，不包含已保存的简历值。</p>
+
+          <label>
+            接口兼容模式
+            <select id="apiMode">
+              <option value="openai-compatible">兼容常见对话接口</option>
+              <option value="custom">自定义请求模板</option>
+            </select>
+          </label>
+
+          <label>接口密钥<input id="apiKey" type="password" autocomplete="off" placeholder="请输入服务商提供的密钥" /></label>
+          <label>
+            模型名称
+            <input id="model" type="text" list="modelOptions" placeholder="输入服务商支持的模型名称" />
+            <datalist id="modelOptions"></datalist>
+            <span class="field-help">可以直接输入；刷新候选模型只提供建议，不限制手动填写。</span>
+          </label>
+          <label>
+            候选模型
+            <select id="modelPreset"><option value="">手动输入或暂不选择</option></select>
+          </label>
+
+          <div class="mode-block" data-mode="openai-compatible">
+            <label>服务根地址<input id="baseUrl" type="url" placeholder="https://api.example.com/v1" /></label>
+            <label>接口路径<input id="endpointPath" type="text" placeholder="/chat/completions" /></label>
+            <label class="checkline"><input id="useJsonResponseFormat" type="checkbox" /><span>要求服务返回 JSON 格式</span></label>
+            <label>额外请求头（JSON）<textarea id="extraHeadersJson" rows="4" spellcheck="false" placeholder='{"x-api-source":"candidate-system"}'></textarea></label>
+          </div>
+
+          <div class="mode-block" data-mode="custom">
+            <label>自定义接口地址<input id="customUrl" type="url" placeholder="https://api.example.com/map-fields" /></label>
+            <label>请求方式<select id="customMethod"><option value="POST">POST</option><option value="PUT">PUT</option></select></label>
+            <label>自定义请求头（JSON）<textarea id="customHeadersJson" rows="4" spellcheck="false" placeholder='{"authorization":"Bearer xxx"}'></textarea></label>
+            <label>请求正文模板<textarea id="customBodyTemplate" rows="10" spellcheck="false"></textarea></label>
+            <label>响应内容路径<input id="customResponsePath" type="text" placeholder="choices.0.message.content" /></label>
+            <p class="hint">可用模板变量均为本地字段目录和页面扫描结果，不含具体资料值。</p>
+          </div>
+
+          <div class="actions">
+            <button id="saveApiSettings" type="submit">保存模型设置</button>
+            <button id="refreshModels" class="secondary" type="button">刷新候选模型</button>
+            <button id="testConnection" class="secondary" type="button">测试连接</button>
+          </div>
+          <p id="apiFeedback" class="api-feedback" aria-live="polite"></p>
+          <div id="apiPreviewBox" class="api-preview-box" hidden>
+            <div class="api-preview-title">响应预览</div>
+            <pre id="apiPreview" class="api-preview"></pre>
+          </div>
+        </form>
+      </details>
+
+      <section class="card status-card">
+        <h2>本机状态</h2>
+        <pre id="status">正在加载...</pre>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <script src="./options.js"></script>
+  </body>
+</html>

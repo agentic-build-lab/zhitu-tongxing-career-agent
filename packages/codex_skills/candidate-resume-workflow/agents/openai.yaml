@@ -1,0 +1,4 @@
+interface:
+  display_name: "Candidate Resume Workflow"
+  short_description: "Build reusable evidence-grounded Chinese resumes"
+  default_prompt: "Use $candidate-resume-workflow to create a reusable one-page Chinese resume from verified candidate facts."
