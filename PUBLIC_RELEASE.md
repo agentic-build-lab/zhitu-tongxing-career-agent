@@ -1,7 +1,7 @@
-# Public release boundary
+# Open-source scope
 
-This repository is a clean, source-only export. It has a new Git history and
-does not inherit local commits that may contain private material.
+This repository contains the reusable application source, tests, synthetic
+fixtures, and engineering documentation for the career workspace.
 
 Excluded from the export:
 
